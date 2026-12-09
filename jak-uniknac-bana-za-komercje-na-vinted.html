@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jak uniknąć bana za komercję na Vinted | Drop Patrol</title>
+  <meta name="description" content="Jak pozostać pod radarem algorytmu i moderatorów Vinted, uniknąć ostrzeżeń o sprzedaży komercyjnej oraz uchronić konto przed blokadą po pierwszym alercie." />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --surface-2: #181e26;
+      --border: #252e3a;
+      --text: #e8edf3;
+      --muted: #96a2b2;
+      --accent: #22c55e;
+      --accent-dim: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.12);
+      --info: #38bdf8;
+      --info-dim: rgba(56, 189, 248, 0.12);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.62;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Auto TOC */
+    .toc {
+      margin: 24px 0 36px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toc-title {
+      font-size: 12px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .toc-list a {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .toc-list a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 44px;
+      scroll-margin-top: 72px;
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    p { margin-bottom: 14px; color: #d5dde7; }
+
+    /* Callouts */
+    .info, .warn, .tip {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      margin: 18px 0;
+      border-left: 3px solid;
+      font-size: 15px;
+    }
+    .info {
+      background: var(--info-dim);
+      border-color: var(--info);
+    }
+    .warn {
+      background: var(--warn-dim);
+      border-color: var(--warn);
+    }
+    .tip {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+    .callout-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* Checklist */
+    .check-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .check-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .check-progress {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .check-item:hover { border-color: #384454; }
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Grid & Cards */
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    @media (max-width: 680px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+    .tbl th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tbl td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #d5dde7;
+    }
+    .tbl tr:last-child td { border-bottom: none; }
+    .badge-bad {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fca5a5;
+      background: var(--danger-dim);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .badge-ok {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #86efac;
+      background: var(--accent-dim);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .steps li {
+      counter-increment: step;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 16px 54px;
+      position: relative;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps li strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* Interactive Tool */
+    .tool {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .tool-field { margin-bottom: 14px; }
+    .tool-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .tool input[type="text"],
+    .tool textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+    }
+    .tool input[type="text"]:focus,
+    .tool textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input { accent-color: var(--warn); cursor: pointer; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .risk-low { color: var(--accent); }
+    .risk-mid { color: var(--warn); }
+    .risk-high { color: var(--danger); }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--accent);
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Series navigation & CTA */
+    .cta {
+      margin-top: 44px;
+      background: linear-gradient(135deg, var(--surface) 0%, #131c18 100%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .cta h3 { font-size: 20px; margin-bottom: 8px; }
+    .btn-primary {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #06130b;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14.5px;
+    }
+    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
+
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 680px) {
+      .series-grid { grid-template-columns: 1fr; }
+    }
+    .series-link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .series-link:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .series-link.current {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(135deg, var(--surface) 0%, #131c18 100%);
+    }
+    .series-link small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .series-link strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Drop Patrol · Poradniki</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#checklist">Checklista</a>
+        <a href="#audytor">Audytor</a>
+        <a href="#procedura-alert">Po ostrzeżeniu</a>
+        <a href="#seria">Część 2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="kicker">Bezpieczeństwo i skalowanie konta · Część 1 z 2</span>
+      <h1>Jak pozostać pod radarem na Vinted i uniknąć bana za komercję</h1>
+      <p class="lead">
+        Algorytm Vinted nie blokuje kont za sam zysk, tylko za schematy zachowań przypominające sklep. Zobacz, co dokładnie zwraca uwagę systemu i moderatorów, jak dywersyfikować szafę oraz co zrobić po pierwszym ostrzeżeniu, żeby nie stracić konta.
+      </p>
+      <div class="meta">Dla regularnych sprzedających · Czas czytania: ~6 min · Aktualizacja: grudzień 2026</div>
+    </div>
+
+    <nav class="toc" aria-label="Spis treści">
+      <div class="toc-title">Spis treści</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+
+    <!-- 1. CHECKLISTA -->
+    <section id="checklist" data-t="Checklista przed wrzutką">
+      <h2>Checklista bezpieczeństwa przed wrzuceniem paczki ogłoszeń</h2>
+      <p>Zaznacz punkty przed publikacją kolejnych rzeczy. Stan zapisuje się automatycznie w Twojej przeglądarce.</p>
+
+      <div class="check-box">
+        <div class="check-header">
+          <span class="check-progress" id="checkProgress">Wykonano: 0 / 7</span>
+          <button type="button" class="btn-ghost" id="resetChecklist">Wyczyść zaznaczenia</button>
+        </div>
+        <ul class="check-list" id="checklistItems">
+          <li><label class="check-item"><input type="checkbox" data-id="c1" /><span>Nie wrzucam wyłącznie jednej marki ani jednej wąskiej niszy pod rząd (mieszam asortyment).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c2" /><span>Na pierwszym zdjęciu (miniaturce) nie widać papierowej metki sklepowej ani ceny.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c3" /><span>Udział rzeczy ze statusem „Nowe z metką” nie przekracza 10–15% aktywnej szafy.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c4" /><span>Nie mam wystawionych dwóch sztuk ani różnych rozmiarów tego samego modelu jednocześnie.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c5" /><span>Opis jest napisany naturalnym językiem (zero szablonów kopiuj-wklej i sklepowych zwrotów).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c6" /><span>Dodaję maksymalnie 2–5 ogłoszeń dziennie w różnych odstępach czasowych.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="c7" /><span>Środki z ostatnich zrealizowanych zamówień zostały już wypłacone z portfela Vinted.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. JAK DZIAŁA DETEKCJA -->
+    <section id="algorytm" data-t="Jak działa detekcja">
+      <h2>Co dokładnie uruchamia alarm na Twoim koncie?</h2>
+      <p>
+        Blokada za sprzedaż komercyjną rzadko bierze się z pojedynczego przypadku. To dwuetapowy filtr, w którym Twoim głównym celem jest sprawić, by <strong>człowiek z moderacji nigdy nie miał powodu wejść na Twój profil</strong>.
+      </p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>1. Sito automatyczne (algorytm)</h3>
+          <p>
+            System punktuje powtarzalność: tempo dodawania ofert, identyczne opisy, słowa kluczowe w treści, odsetek rzeczy nowych z metką, powtarzające się marki oraz gwałtowne skoki obrotu. Przekroczenie progu ryzyka wrzuca konto do kolejki weryfikacyjnej.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Weryfikacja manualna (pracownik Vinted)</h3>
+          <p>
+            Gdy algorytm oflaguje profil (lub gdy nazbierasz zgłoszeń od konkurencji / kupujących), na konto wchodzi moderator. Patrzy na siatkę ogłoszeń jak człowiek: ocenia, czy wygląda to jak prywatna szafa, czy jak wyselekcjonowany towar pod handel.
+          </p>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="callout-head">Złota zasada działania pod radarem</div>
+        Algorytm łapie powtarzalność danych, a moderator łapie „sklepowy” wygląd profilu. Jeśli wyeliminujesz wyzwalacze automatyczne, pracownik Vinted w ogóle nie otworzy Twojej szafy — nawet przy regularnej sprzedaży.
+      </div>
+    </section>
+
+    <!-- 3. CZERWONE FLAGI -->
+    <section id="red-flags" data-t="Czerwone flagi">
+      <h2>6 najczęstszych czerwonych flag, które zdradzają handel</h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Co robisz</th>
+              <th>Jak widzi to algorytm / moderator</th>
+              <th>Jak to zneutralizować</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monokultura jednej marki lub niszy</strong><br />np. 25 kurtek Carhartt albo same buty Nike/Salomon.</td>
+              <td><span class="badge-bad">WYSOKIE RYZYKO</span><br />Nikt prywatnie nie posiada 20 identycznych typów towaru z jednej kategorii.</td>
+              <td>Przeplataj droższe rzeczy zwykłymi ubraniami z szafy (bluzy basic, książki, akcesoria sportowe, różne marki).</td>
+            </tr>
+            <tr>
+              <td><strong>Wiele sztuk / rozmiarów jednego modelu</strong><br />Te same spodnie w rozmiarze M i L na jednym profilu.</td>
+              <td><span class="badge-bad">AUTO-FLAGA</span><br />Bezpośredni dowód zatowarowania pod dalszą odsprzedaż.</td>
+              <td>Wystawiaj wyłącznie 1 sztukę. Kolejną wrzuć dopiero kilka tygodni po sprzedaży poprzedniej, z zupełnie nowymi zdjęciami.</td>
+            </tr>
+            <tr>
+              <td><strong>Nadmiar statusu „Nowe z metką”</strong><br />Połowa szafy wisi jako NWT z papierową metką na okładce.</td>
+              <td><span class="badge-bad">WYSOKIE RYZYKO</span><br />Profil wygląda jak outlet lub wyprzedaż stoków magazynowych.</td>
+              <td>Trzymaj „Nowe z metką” poniżej 10–15% ofert. Resztę bez papierowej metki oznaczaj jako <em>Nowe bez metki</em> lub <em>Bardzo dobry</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Hurtowe wrzutki naraz</strong><br />Dodanie 15–30 ogłoszeń w niedzielę w ciągu 40 minut.</td>
+              <td><span class="badge-bad">SKOK AKTYWNOŚCI</span><br />Nienaturalny wzorzec publikacji wybijający konto ponad średnią.</td>
+              <td>Dozuj wrzutki: 2–5 ogłoszeń dziennie, rozbite na rano, popołudnie i wieczór.</td>
+            </tr>
+            <tr>
+              <td><strong>Szablon opisu kopiuj-wklej</strong><br />Identyczna stopka, „wysyłka 24h”, „brak zwrotów” w każdej ofercie.</td>
+              <td><span class="badge-bad">DUPLIKAT TEKSTU</span><br />Algorytm wykrywa powtarzalne bloki tekstu jako ofertę handlową.</td>
+              <td>Pisz 2–4 krótkie, inne zdania pod konkretną rzecz. Zero regulaminów i sklepowych formułek.</td>
+            </tr>
+            <tr>
+              <td><strong>Zdjęcia katalogowe lub powtarzalna „taśma”</strong><br />Fotki ze strony producenta albo identyczny układ jak z magazynu.</td>
+              <td><span class="badge-bad">BLOKADA Z AUTOMATU</span><br />Naruszenie praw autorskich + natychmiastowy sygnał komercyjny.</td>
+              <td>Tylko własne zdjęcia domowe. Lekko zmieniaj kadr, ułożenie rękawów czy tło, żeby siatka zdjęć wyglądała organicznie.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. DYWERSYFIKACJA I KAMUFLAŻ -->
+    <section id="dywersyfikacja" data-t="Dywersyfikacja i opisy">
+      <h2>Dywersyfikacja szafy i język prywatnego sprzedawcy</h2>
+      <p>
+        Największy błąd osób sprzedających regularnie to budowanie „profilu tematycznego”. Gdy moderator wchodzi na konto i widzi wyłącznie drogie kurtki gorpcore albo sam streetwear premium w idealnych rozmiarach, decyzja zajmuje mu 5 sekund.
+      </p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Zasada szafy 70 / 30</h3>
+          <p>
+            Około 70% oferty mogą stanowić Twoje główne, marżowe rzeczy z różnych marek (kurtki, bluzy, buty, elektronika). Pozostałe 30% powinny stanowić rzeczy „tła”: zwykłe koszulki, stare książki, spodnie sieciówkowe czy akcesoria domowe za 15–40 zł. Taki miks uwiarygadnia profil przy kontroli ręcznej.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Ukrywanie metek sklepowych</h3>
+          <p>
+            Jeśli sprzedajesz nową rzecz z papierową metką, nigdy nie kładź tej metki na wierzchu na pierwszym zdjęciu. Miniaturka ma wyglądać jak zwykłe zdjęcie ubrania z szafy. Metkę pokaż dopiero na 3. lub 4. slajdzie, żeby kupujący miał pełną informację, ale bez prowokowania algorytmu wizyjnego na okładce.
+          </p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Zamiast (brzmi jak sklep)</th>
+              <th>Lepiej (brzmi jak prywatna szafa)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>„Nowa dostawa! Dostępne rozmiary M, L. Wysyłka w 24h. Zapraszam na inne aukcje po więcej modeli tej marki.”</td>
+              <td>„Porządki w szafie. Kurtka okazała się na mnie minimalnie za duża, leży nieużywana. Wysyłam szybko paczkomatem.”</td>
+            </tr>
+            <tr>
+              <td>„Produkt fabrycznie nowy z kompletem metek, 100% oryginał, paragon do wglądu, brak możliwości zwrotu.”</td>
+              <td>„Kupiona jakiś czas temu dla siebie, ale nie trafiłem z krojem. Stan idealny, bez wad, dokładne wymiary podałem niżej.”</td>
+            </tr>
+            <tr>
+              <td>20 ogłoszeń pod rząd z tytułami według jednego wzorca: <code>[MARKA] [MODEL] [KOD] NEW</code></td>
+              <td>Naturalne tytuły opisujące przedmiot po ludzku, przeplatane różnymi kategoriami i markami.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. TEMPO I ROTACJA -->
+    <section id="limity-tempo" data-t="Tempo i rotacja">
+      <h2>Bezpieczne tempo publikacji i odświeżanie ogłoszeń</h2>
+      <ol class="steps">
+        <li>
+          <strong>Dozuj wrzutki (2–5 ogłoszeń dziennie)</strong>
+          Jeśli masz przygotowane 20 rzeczy, rozłóż je na 5–6 dni. Wrzucaj po 1–2 sztuki rano, po południu i wieczorem. Stały, umiarkowany ruch nie wybija konta w statystykach dobowych.
+        </li>
+        <li>
+          <strong>Nie rób masowego relistu 1:1</strong>
+          Usuwanie 15 ogłoszeń i ponowne ich wrzucanie z tymi samymi zdjęciami i opisem to prosta droga do flagi za spam i duplikaty. Odświeżaj maksymalnie 2–3 starsze ogłoszenia dziennie po upływie 2–3 tygodni.
+        </li>
+        <li>
+          <strong>Zmieniaj kadr przy ponownym wystawieniu</strong>
+          Przed relistem zrób 2–3 nowe ujęcia (inny kąt, inne światło, lekkie przycięcie) i przeredaguj pierwszy akapit opisu. Dla systemu to wtedy zupełnie nowy przedmiot.
+        </li>
+        <li>
+          <strong>Uważaj na nagłe skoki ruchu</strong>
+          Włączanie płatnego podbicia lub wyróżnienia szafy w tym samym dniu, w którym wrzucasz kilka nowych, drogich rzeczy z metką, kieruje na profil maksymalny ruch — w tym zgłoszenia konkurencji.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. PORTFEL I DAC7 -->
+    <section id="portfel-dac7" data-t="Portfel i próg DAC7">
+      <h2>Portfel Vinted i próg raportowania DAC7</h2>
+
+      <div class="warn">
+        <div class="callout-head">Nie trzymaj pieniędzy w portfelu Vinted</div>
+        Wypłacaj środki na konto bankowe od razu po zakończeniu zamówienia (lub co 1–2 transakcje). Jeśli konto zostanie zablokowane za komercję, dostęp do panelu zostaje odcięty, a odzyskanie zamrożonego salda przez support ciągnie się tygodniami.
+      </div>
+
+      <p>
+        Pamiętaj też o unijnym progu <strong>DAC7</strong>: <strong>30 zakończonych transakcji</strong> lub <strong>2000 EUR łącznego obrotu</strong> w roku kalendarzowym. Po zbliżeniu się do tego progu Vinted wymusza uzupełnienie danych podatkowych, a konta przekraczające ten wolumen automatycznie trafiają pod ściślejszą obserwację pod kątem regularnego handlu. Jeśli zbliżasz się do limitu, tym bardziej pilnuj dywersyfikacji marek, niskiego udziału NWT i spokojnego tempa publikacji.
+      </p>
+    </section>
+
+    <!-- 7. INTERAKTYWNY AUDYTOR -->
+    <section id="audytor" data-t="Audytor ogłoszenia">
+      <h2>Audytor ryzyka ogłoszenia (skaner na żywo)</h2>
+      <p>Wklej roboczy tytuł i opis przed publikacją oraz zaznacz warunki wrzutki. Narzędzie sprawdzi słowa wyzwalające filtr komercyjny i wskaże, co poprawić.</p>
+
+      <div class="tool">
+        <div class="tool-field">
+          <label for="auditTitle">Tytuł ogłoszenia</label>
+          <input type="text" id="auditTitle" placeholder="np. Kurtka przejściowa męska czarna rozmiar L" />
+        </div>
+        <div class="tool-field">
+          <label for="auditDesc">Opis ogłoszenia</label>
+          <textarea id="auditDesc" rows="4" placeholder="Wklej tutaj treść opisu, żeby sprawdzić czy nie brzmi jak oferta sklepowa..."></textarea>
+        </div>
+
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="flagNwt" /> Status: Nowe z metką</label>
+          <label class="chip"><input type="checkbox" id="flagTagCover" /> Papierowa metka na 1. zdjęciu</label>
+          <label class="chip"><input type="checkbox" id="flagSameBrand" /> Kolejna rzecz tej samej marki/niszy pod rząd</label>
+          <label class="chip"><input type="checkbox" id="flagBulk" /> Ponad 5 ogłoszeń dodanych dzisiaj</label>
+          <label class="chip"><input type="checkbox" id="flagCopy" /> Opis skopiowany 1:1 z innej oferty</label>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-label">Poziom ryzyka</div>
+            <div class="stat-val risk-low" id="riskLevel">NISKI (0 pkt)</div>
+            <div class="stat-sub" id="riskSummary">Wygląda jak naturalne ogłoszenie prywatne.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Wykryte czerwone flagi</div>
+            <div class="stat-val" id="flagCount">0</div>
+            <div class="stat-sub" id="flagList">Brak wykrytych wyzwalaczy.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Priorytetowa poprawka</div>
+            <div class="stat-val" style="font-size:15px;">Rekomendacja</div>
+            <div class="stat-sub" id="fixAdvice">Możesz publikować, pamiętając o odstępie czasowym od poprzedniej oferty.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PROCEDURA PO OSTRZEŻENIU -->
+    <section id="procedura-alert" data-t="Po ostrzeżeniu">
+      <h2>Co zrobić po otrzymaniu ostrzeżenia, żeby nie dostać bana?</h2>
+      <p>
+        Jeśli dostałeś już komunikat o podejrzeniu działalności komercyjnej, Twoje konto znajduje się na liście obserwacyjnej. Każde kolejne potknięcie w ciągu najbliższych tygodni skończy się permanentną blokadą. Wdróż od razu poniższy protokół wygaszania:
+      </p>
+
+      <ol class="steps">
+        <li>
+          <strong>Natychmiast wypłać wszystkie pieniądze</strong>
+          Zleć wypłatę wszystkiego, co jest dostępne w portfelu. Kolejne środki wypłacaj natychmiast po kliknięciu przez kupującego „Wszystko w porządku”.
+        </li>
+        <li>
+          <strong>Zdejmij ogłoszenia podwyższonego ryzyka</strong>
+          Usuń (nie tylko ukryj) wszystkie ogłoszenia ze statusem „Nowe z metką”, powtarzające się marki/modele oraz oferty z największą liczbą polubień i wyświetleń — to one generują najwięcej raportów.
+        </li>
+        <li>
+          <strong>Zrób 10–14 dni całkowitej pauzy od wrzutek</strong>
+          Przez dwa tygodnie nie dodawaj żadnych nowych ogłoszeń, nie odświeżaj starych i nie kupuj podbić. Obsługuj wyłącznie aktywne wysyłki i odpowiadaj na wiadomości kupujących.
+        </li>
+        <li>
+          <strong>Rozcieńcz profil po powrocie</strong>
+          Gdy wrócisz po pauzie, najpierw wrzuć 3–4 tanie, typowo domowe rzeczy z różnych kategorii (książki, zwykłe ubrania bez metek) w odstępie kilku dni. Dopiero potem wróć do pojedynczych wrzutek max 1–2 sztuki dziennie.
+        </li>
+        <li>
+          <strong>Nie wdawaj się w dyskusje z supportem</strong>
+          Jeżeli ostrzeżenie nie wymaga odpowiedzi, nie pisz do pomocy technicznej z tłumaczeniami ani pretensjami — otwierasz w ten sposób ręczny ticket, który kieruje moderatora prosto na Twój profil.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section id="faq" data-t="FAQ">
+      <h2>Najczęstsze pytania</h2>
+
+      <details>
+        <summary>Czy zgłoszenia od konkurencji mogą zablokować konto?</summary>
+        <p>
+          Pojedyncze zgłoszenie od innego sprzedawcy nie daje bana z automatu, ale zmusza system lub moderatora do zajrzenia na Twój profil. Jeśli Twoja szafa jest zdywersyfikowana, bez metek na okładkach i bez szablonowych opisów, kontrola kończy się bez konsekwencji.
+        </p>
+      </details>
+
+      <details>
+        <summary>Ile aktywnych ogłoszeń można mieć bezpiecznie na koncie prywatnym?</summary>
+        <p>
+          Nie ma jednej sztywnej liczby, bo liczy się struktura szafy i rotacja. Konto mające 60–80 zróżnicowanych rzeczy bez metek wygląda znacznie bezpieczniej niż konto mające 20 ogłoszeń jednej marki z metkami sklepowymi.
+        </p>
+      </details>
+
+      <details>
+        <summary>Czy Vinted pamięta usunięte ogłoszenia?</summary>
+        <p>
+          Tak, historia aktywności i wolumen transakcji zostają w logach konta. Dlatego po otrzymaniu ostrzeżenia samo usunięcie ogłoszeń nie wystarczy — konieczna jest minimum 10–14-dniowa pauza od publikacji, żeby wygasić liczniki aktywności.
+        </p>
+      </details>
+
+      <details>
+        <summary>Co jeśli ostrzeżenie zamieni się w blokadę albo wolumen przekracza bezpieczny limit?</summary>
+        <p>
+          Gdy jedno konto zbliża się do progu ryzyka lub zostanie zablokowane, próba założenia nowego profilu na tym samym urządzeniu, IP, numerze telefonu czy koncie bankowym kończy się natychmiastowym powiązaniem i banem. Zasady bezpiecznej separacji opisujemy w <a href="https://franciszek-piotrowski.github.io/poradniki/jak-otworzyc-kolejne-konto-na-vinted.html">drugiej części poradnika</a>.
+        </p>
+      </details>
+    </section>
+
+    <!-- SERIA: BEZPIECZEŃSTWO I SKALOWANIE -->
+    <section id="seria" data-t="Seria poradników">
+      <div class="cta">
+        <span class="kicker" style="margin-bottom:10px;">Następny krok · Część 2 z 2</span>
+        <h3>Chcesz skalować bezpiecznie na osobnym profilu?</h3>
+        <p style="margin-bottom:10px;">
+          Zobacz drugą część poradnika: jak poprawnie przygotować kolejne konto na Vinted bez powiązania technicznego, uniknąć shadowbana na starcie oraz odseparować dane, płatności i środowisko pracy.
+        </p>
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-otworzyc-kolejne-konto-na-vinted.html" class="btn-primary">Przejdź do Części 2: Jak otworzyć kolejne konto na Vinted →</a>
+      </div>
+
+      <h3 style="margin-top:28px;">Poradniki w serii: Bezpieczeństwo i skalowanie konta</h3>
+      <div class="series-grid">
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-uniknac-bana-za-komercje-na-vinted.html" class="series-link current">
+          <small>Część 1 · Teraz czytasz</small>
+          <strong>Jak uniknąć bana za komercję na Vinted i pozostać pod radarem</strong>
+        </a>
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-otworzyc-kolejne-konto-na-vinted.html" class="series-link">
+          <small>Część 2 · Kolejny poradnik</small>
+          <strong>Jak otworzyć kolejne konto na Vinted bez powiązania i chain bana</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Materiał ma charakter wyłącznie edukacyjny i informacyjny. Serwis Drop Patrol nie jest w żaden sposób powiązany, sponsorowany ani autoryzowany przez Vinted UAB.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Automatyczny spis treści z section[data-t]
+    (function buildToc() {
+      const tocList = document.getElementById('tocList');
+      const sections = document.querySelectorAll('section[data-t]');
+      sections.forEach(sec => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + sec.id;
+        a.textContent = sec.getAttribute('data-t');
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+    })();
+
+    // 2. Checklista z zapisem w localStorage
+    (function initChecklist() {
+      const STORAGE_KEY = 'dp_vinted_radar_check_v1';
+      const boxes = Array.from(document.querySelectorAll('#checklistItems input[type="checkbox"]'));
+      const progress = document.getElementById('checkProgress');
+      const resetBtn = document.getElementById('resetChecklist');
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function render() {
+        const state = loadState();
+        let done = 0;
+        boxes.forEach(box => {
+          const checked = Boolean(state[box.dataset.id]);
+          box.checked = checked;
+          box.closest('.check-item').classList.toggle('done', checked);
+          if (checked) done++;
+        });
+        progress.textContent = `Wykonano: ${done} / ${boxes.length}`;
+      }
+
+      boxes.forEach(box => {
+        box.addEventListener('change', () => {
+          const state = loadState();
+          state[box.dataset.id] = box.checked;
+          saveState(state);
+          render();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        saveState({});
+        render();
+      });
+
+      render();
+    })();
+
+    // 3. Interaktywny audytor ogłoszenia
+    (function initAuditor() {
+      const titleEl = document.getElementById('auditTitle');
+      const descEl = document.getElementById('auditDesc');
+      const flagNwt = document.getElementById('flagNwt');
+      const flagTagCover = document.getElementById('flagTagCover');
+      const flagSameBrand = document.getElementById('flagSameBrand');
+      const flagBulk = document.getElementById('flagBulk');
+      const flagCopy = document.getElementById('flagCopy');
+
+      const riskLevelEl = document.getElementById('riskLevel');
+      const riskSummaryEl = document.getElementById('riskSummary');
+      const flagCountEl = document.getElementById('flagCount');
+      const flagListEl = document.getElementById('flagList');
+      const fixAdviceEl = document.getElementById('fixAdvice');
+
+      const bannedKeywords = [
+        { word: 'hurt', pts: 3, label: 'słowo „hurt”' },
+        { word: 'outlet', pts: 3, label: 'słowo „outlet”' },
+        { word: 'stock', pts: 3, label: 'słowo „stock”' },
+        { word: 'drop', pts: 2, label: 'słowo „drop”' },
+        { word: 'nowa dostawa', pts: 3, label: 'fraza „nowa dostawa”' },
+        { word: 'dostawa', pts: 2, label: 'słowo „dostawa”' },
+        { word: 'paragon', pts: 2, label: 'słowo „paragon”' },
+        { word: 'faktura', pts: 3, label: 'słowo „faktura”' },
+        { word: 'rozmiary', pts: 3, label: 'liczba mnoga „rozmiary”' },
+        { word: 'dostępne sztuki', pts: 3, label: 'fraza „dostępne sztuki”' },
+        { word: 'wyprzedaż magazynu', pts: 3, label: 'fraza „wyprzedaż magazynu”' },
+        { word: 'wysyłka w 24h', pts: 1, label: 'sklepowe „wysyłka w 24h”' },
+        { word: 'wysyłka 24h', pts: 1, label: 'sklepowe „wysyłka 24h”' },
+        { word: 'zapraszam na inne', pts: 2, label: 'fraza „zapraszam na inne”' },
+        { word: 'zapraszam na profil', pts: 1, label: 'fraza „zapraszam na profil”' },
+        { word: 'zwrotów nie przyjmuję', pts: 2, label: 'formułka „zwrotów nie przyjmuję”' },
+        { word: 'brak zwrotów', pts: 2, label: 'formułka „brak zwrotów”' }
+      ];
+
+      function analyze() {
+        const text = (titleEl.value + ' ' + descEl.value).toLowerCase();
+        let score = 0;
+        const triggers = [];
+        const fixes = [];
+
+        bannedKeywords.forEach(item => {
+          if (text.includes(item.word)) {
+            score += item.pts;
+            triggers.push(item.label);
+          }
+        });
+
+        if (triggers.length > 0) {
+          fixes.push('Usuń sklepowe słowa kluczowe z tekstu i opisz rzecz tak, jakby pochodziła z własnej szafy.');
+        }
+
+        if (flagTagCover.checked) {
+          score += 3;
+          triggers.push('metka papierowa na 1. zdjęciu');
+          fixes.push('Przenieś zdjęcie z papierową metką na 3. lub 4. pozycję — okładka ma być czysta.');
+        }
+        if (flagSameBrand.checked) {
+          score += 2;
+          triggers.push('powtarzalna marka/nisza pod rząd');
+          fixes.push('Wrzuć najpierw 1–2 inne rzeczy z innej kategorii lub marki, żeby rozbić ciąg.');
+        }
+        if (flagBulk.checked) {
+          score += 3;
+          triggers.push('ponad 5 ofert dzisiaj');
+          fixes.push('Wstrzymaj publikację i wrzuć to ogłoszenie jutro w innej porze dnia.');
+        }
+        if (flagCopy.checked) {
+          score += 2;
+          triggers.push('opis kopiuj-wklej');
+          fixes.push('Przepisz 2–3 zdania własnymi słowami zamiast wklejać gotowy szablon.');
+        }
+        if (flagNwt.checked) {
+          score += 1;
+          triggers.push('status Nowe z metką');
+          if (!flagTagCover.checked) {
+            fixes.push('Pilnuj, by rzeczy „Nowe z metką” nie przekraczały 10–15% całej szafy.');
+          }
+        }
+
+        flagCountEl.textContent = String(triggers.length);
+        flagListEl.textContent = triggers.length ? triggers.join(', ') : 'Brak wykrytych wyzwalaczy.';
+
+        riskLevelEl.className = 'stat-val';
+        if (score >= 5) {
+          riskLevelEl.classList.add('risk-high');
+          riskLevelEl.textContent = `WYSOKI (${score} pkt)`;
+          riskSummaryEl.textContent = 'Duża szansa na oflagowanie przez algorytm lub weryfikację ręczną.';
+        } else if (score >= 2) {
+          riskLevelEl.classList.add('risk-mid');
+          riskLevelEl.textContent = `ŚREDNI (${score} pkt)`;
+          riskSummaryEl.textContent = 'Warto poprawić wskazane elementy przed publikacją.';
+        } else {
+          riskLevelEl.classList.add('risk-low');
+          riskLevelEl.textContent = `NISKI (${score} pkt)`;
+          riskSummaryEl.textContent = 'Wygląda jak naturalne ogłoszenie prywatne.';
+        }
+
+        fixAdviceEl.textContent = fixes.length
+          ? fixes[0]
+          : 'Możesz publikować, pamiętając o odstępie czasowym od poprzedniej oferty.';
+      }
+
+      [titleEl, descEl, flagNwt, flagTagCover, flagSameBrand, flagBulk, flagCopy].forEach(el => {
+        el.addEventListener('input', analyze);
+        el.addEventListener('change', analyze);
+      });
+
+      analyze();
+    })();
+  </script>
+</body>
+</html>

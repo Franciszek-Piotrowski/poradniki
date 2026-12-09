@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jak otworzyć kolejne konto na Vinted bez powiązania | Drop Patrol</title>
+  <meta name="description" content="Jak bezpiecznie założyć i wygrzać drugie konto na Vinted bez powiązania technicznego, shadowbana na starcie oraz ryzyka chain bana przy weryfikacji KYC." />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --surface-2: #181e26;
+      --border: #252e3a;
+      --text: #e8edf3;
+      --muted: #96a2b2;
+      --accent: #22c55e;
+      --accent-dim: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.12);
+      --info: #38bdf8;
+      --info-dim: rgba(56, 189, 248, 0.12);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.62;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Auto TOC */
+    .toc {
+      margin: 24px 0 36px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toc-title {
+      font-size: 12px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .toc-list a {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .toc-list a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 44px;
+      scroll-margin-top: 72px;
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    p { margin-bottom: 14px; color: #d5dde7; }
+
+    /* Callouts */
+    .info, .warn, .tip {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      margin: 18px 0;
+      border-left: 3px solid;
+      font-size: 15px;
+    }
+    .info {
+      background: var(--info-dim);
+      border-color: var(--info);
+    }
+    .warn {
+      background: var(--warn-dim);
+      border-color: var(--warn);
+    }
+    .tip {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+    .callout-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    /* Checklist */
+    .check-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .check-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .check-progress {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .check-item:hover { border-color: #384454; }
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Grid & Cards */
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    @media (max-width: 680px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+    .tbl th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tbl td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: #d5dde7;
+    }
+    .tbl tr:last-child td { border-bottom: none; }
+    .badge-bad {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fca5a5;
+      background: var(--danger-dim);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .badge-warn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fcd34d;
+      background: var(--warn-dim);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .badge-ok {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #86efac;
+      background: var(--accent-dim);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .steps li {
+      counter-increment: step;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 16px 54px;
+      position: relative;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps li strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* Interactive Tool */
+    .tool {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    @media (max-width: 680px) {
+      .chips { grid-template-columns: 1fr; }
+    }
+    .chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.4;
+    }
+    .chip:hover { border-color: #384454; }
+    .chip input {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .risk-low { color: var(--accent); }
+    .risk-mid { color: var(--warn); }
+    .risk-high { color: var(--danger); }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--accent);
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Series navigation & CTA */
+    .cta {
+      margin-top: 44px;
+      background: linear-gradient(135deg, var(--surface) 0%, #131c18 100%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .cta h3 { font-size: 20px; margin-bottom: 8px; }
+    .btn-primary {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #06130b;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14.5px;
+    }
+    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
+
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 680px) {
+      .series-grid { grid-template-columns: 1fr; }
+    }
+    .series-link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .series-link:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .series-link.current {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(135deg, var(--surface) 0%, #131c18 100%);
+    }
+    .series-link small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .series-link strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Drop Patrol · Poradniki</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#checklist">Checklista</a>
+        <a href="#dane-platnosci">KYC i fintechy</a>
+        <a href="#audytor">Audytor</a>
+        <a href="#seria">Część 1</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="kicker">Bezpieczeństwo i skalowanie konta · Część 2 z 2</span>
+      <h1>Jak otworzyć kolejne konto na Vinted bez powiązania i chain bana</h1>
+      <p class="lead">
+        Założenie drugiego konta na tym samym telefonie, Wi-Fi czy numerze IBAN kończy się natychmiastowym powiązaniem lub shadowbanem na starcie. Zobacz, jak poprawnie odizolować nowe środowisko, zarządzać progiem KYC i wygrzać profil.
+      </p>
+      <div class="meta">Dla skalujących sprzedaż · Czas czytania: ~7 min · Aktualizacja: grudzień 2026</div>
+    </div>
+
+    <nav class="toc" aria-label="Spis treści">
+      <div class="toc-title">Spis treści</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+
+    <!-- 1. CHECKLISTA STARTOWA -->
+    <section id="checklist" data-t="Checklista przed startem">
+      <h2>Checklista startowa przed założeniem nowego konta</h2>
+      <p>Odznacz wszystkie punkty zanim w ogóle pobierzesz aplikację lub otworzysz stronę rejestracji Vinted.</p>
+
+      <div class="check-box">
+        <div class="check-header">
+          <span class="check-progress" id="checkProgress">Wykonano: 0 / 7</span>
+          <button type="button" class="btn-ghost" id="resetChecklist">Wyczyść zaznaczenia</button>
+        </div>
+        <ul class="check-list" id="checklistItems">
+          <li><label class="check-item"><input type="checkbox" data-id="m1" /><span>Mam przygotowane osobne urządzenie (drugi telefon po resecie lub wyizolowany profil anti-detect na PC).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m2" /><span>Drugie urządzenie korzysta wyłącznie z danych komórkowych (nigdy z domowego Wi-Fi używanego na pierwszym koncie).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m3" /><span>Mam świeży numer telefonu (SIM, eSIM lub pewny numer wirtualny z dostępem do SMS) nieużywany nigdy na Vinted.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m4" /><span>Mam założony nowy adres e-mail bez powiązanego numeru zapasowego ze starego konta.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m5" /><span>Mam osobny numer konta bankowego / IBAN (np. dedykowany rachunek w Revolut, Wise lub innego banku).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m6" /><span>Mam ustaloną realną osobę do weryfikacji KYC na wypadek przekroczenia limitu obrotów na obu kontach naraz.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-id="m7" /><span>Zdjęcia na nowe konto robię bezpośrednio drugim urządzeniem (zero starych plików z galerii głównego telefonu).</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. WEKTORY POWIĄZAŃ -->
+    <section id="wektory-powiazan" data-t="Co łączy konta">
+      <h2>6 punktów styku, po których Vinted łączy konta</h2>
+      <p>
+        System antyfraudowy Vinted nie patrzy wyłącznie na adres e-mail. Łączy profile na podstawie sumy sygnałów sprzętowych, sieciowych i finansowych. Wystarczy jeden mocny punkt wspólny, żeby oba konta trafiły do jednego koszyka.
+      </p>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Wektor powiązania</th>
+              <th>Ryzyko</th>
+              <th>Jak skutecznie odizolować</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Odcisk urządzenia (Device ID / Fingerprint)</strong><br />Klonowanie aplikacji lub przelogowywanie się na jednym telefonie.</td>
+              <td><span class="badge-bad">KRYTYCZNE</span></td>
+              <td>Osobny fizyczny telefon (po przywróceniu ustawień fabrycznych) lub przeglądarka anti-detect na PC.</td>
+            </tr>
+            <tr>
+              <td><strong>Adres IP i sieć Wi-Fi</strong><br />Podpięcie drugiego telefonu pod ten sam router domowy.</td>
+              <td><span class="badge-bad">KRYTYCZNE</span></td>
+              <td>Wyłącznie dane komórkowe na drugim urządzeniu + reset IP trybem samolotowym (30 sek.) przed sesją.</td>
+            </tr>
+            <tr>
+              <td><strong>Weryfikacja tożsamości (KYC)</strong><br />Potwierdzenie dowodem tej samej osoby na dwóch kontach.</td>
+              <td><span class="badge-bad">CHAIN BAN</span></td>
+              <td>Jeśli dwa konta jednocześnie wymuszą KYC, jedno z nich musi przejść weryfikację na inną realną osobę.</td>
+            </tr>
+            <tr>
+              <td><strong>Numer IBAN do wypłat</strong><br />Podpięcie tego samego rachunku bankowego pod dwa profile.</td>
+              <td><span class="badge-bad">WYSOKIE</span></td>
+              <td>Osobny rachunek bankowy lub subkonto fintech (np. Revolut, Wise) przypisane wyłącznie do tego profilu.</td>
+            </tr>
+            <tr>
+              <td><strong>Numer telefonu i e-mail</strong><br />Rejestracja na numer przypisany wcześniej do innego konta.</td>
+              <td><span class="badge-bad">WYSOKIE</span></td>
+              <td>Nowa karta SIM, eSIM lub numer wirtualny z permanentnym odbiorem SMS + świeża skrzynka e-mail.</td>
+            </tr>
+            <tr>
+              <td><strong>Zdjęcia, tło i logistyka paczek</strong><br />Te same pliki zdjęć z metadanymi EXIF, ten sam numer na etykiecie.</td>
+              <td><span class="badge-warn">ŚREDNIE</span></td>
+              <td>Nowe zdjęcia robione drugim telefonem (inne tło/kadrowanie), osobny numer na etykiecie i inny punkt nadania.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ŚRODOWISKO TECHNICZNE -->
+    <section id="srodowisko-ip" data-t="Urządzenie, sieć i SIM">
+      <h2>Środowisko techniczne: telefon, IP i numer telefonu</h2>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Wariant A: Drugi fizyczny telefon (najprostszy)</h3>
+          <p>
+            Używany smartfon po pełnym resecie do ustawień fabrycznych, z nowym kontem Google / Apple ID. Wyłącz Wi-Fi na stałe i korzystaj wyłącznie z własnego pakietu danych komórkowych na tym urządzeniu. Przed założeniem konta i co kilka dni włącz tryb samolotowy na 30 sekund, aby operator przydzielił nowy dynamiczny adres IP.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Wariant B: Przeglądarka anti-detect na PC</h3>
+          <p>
+            Jeśli wolisz pracować z komputera, użyj dedykowanej przeglądarki anti-detect (np. Dolphin Anty, AdsPower), która izoluje ciasteczka, Canvas, WebGL i strefę czasową, w połączeniu z osobnym mobilnym proxy. Nigdy nie otwieraj drugiego konta w zwykłym trybie incognito w Chrome.
+          </p>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="callout-head">SIM, eSIM czy numer wirtualny?</div>
+        Wszystkie trzy opcje działają poprawnie — możesz użyć klasycznej karty SIM, eSIM albo sprawdzonego numeru wirtualnego. Najważniejsze są dwa warunki: numer <strong>nie mógł być wcześniej użyty na Vinted</strong> oraz musisz mieć do niego <strong>stały dostęp</strong> (Vinted wysyła kody SMS nie tylko przy rejestracji, ale też przy zmianie hasła czy wypłacie środków). Karta SIM lub eSIM w drugim telefonie od razu załatwia zarówno numer, jak i czyste dane komórkowe.
+      </div>
+    </section>
+
+    <!-- 4. DANE, FINTECHY I KYC -->
+    <section id="dane-platnosci" data-t="Fintechy i pułapka KYC">
+      <h2>Fintechy (Revolut, Wise) i pułapka podwójnego KYC</h2>
+      <p>
+        Wielu sprzedających używa fintechów takich jak <strong>Revolut</strong> czy <strong>Wise</strong> jako bezpiecznego bufora wypłat. Pozwalają one szybko uzyskać oddzielny numer IBAN bez mieszania go z głównym kontem osobistym w polskim banku, a także wygodnie zarządzać walutami i wypłatami.
+      </p>
+
+      <div class="warn">
+        <div class="callout-head">Zasada limitów i ochrony przed chain banem</div>
+        Zwykłe konto prywatne na Vinted działa bez pełnej weryfikacji dokumentem tożsamości (KYC) dopóki nie przekroczysz określonego progu wypłat lub limitu raportowania DAC7. Jeśli jednak przekroczysz limit na <strong>dwóch kontach jednocześnie</strong> i oba zażądają potwierdzenia tożsamości, <strong>nie możesz zweryfikować obu na tę samą osobę</strong> — system natychmiast nałoży <strong>chain ban</strong> na wszystkie powiązane profile. W takim scenariuszu jedno z kont musi zostać potwierdzone na inną realną osobę (wraz ze zgodnym rachunkiem bankowym tej osoby).
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Co ustawić na starcie (przed progiem KYC)</h3>
+          <p>
+            Użyj osobnego rachunku IBAN (np. Revolut / Wise lub innego konta bankowego) oraz lekko zmodyfikowanego adresu zamieszkania (np. inny lokal/ulica lub adres domowy drugiej osoby), aby dane rozliczeniowe nie pokrywały się 1:1 z pierwszym profilem.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Kiedy zbliża się limit weryfikacji</h3>
+          <p>
+            Obserwuj licznik transakcji i obrotu (próg DAC7: 30 transakcji lub 2000 EUR w roku kalendarzowym). Jeśli jedno konto zbliża się do granicy, przenieś aktywność na drugie lub upewnij się, że masz zaufaną osobę (np. z rodziny), na którą legalnie przejdziesz weryfikację KYC.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOGISTYKA -->
+    <section id="logistyka" data-t="Logistyka i paczkomaty">
+      <h2>Logistyka wysyłek: paczkomaty i etykiety</h2>
+      <p>
+        W praktyce <strong>nie musisz</strong> koniecznie jeździć do innego paczkomatu, żeby drugie konto działało — Vinted nie blokuje profili wyłącznie za nadawanie paczek w tym samym automacie w Twojej dzielnicy. Jeśli jednak chcesz zmaksymalizować bezpieczeństwo i zredukować ślad między kontami, warto wdrożyć trzy proste nawyki:
+      </p>
+
+      <ol class="steps">
+        <li>
+          <strong>Osobny numer telefonu na etykiecie</strong>
+          Podczas generowania etykiety podawaj numer przypisany do drugiego konta Vinted, a nie swój główny numer z pierwszego profilu.
+        </li>
+        <li>
+          <strong>Nie podpinaj paczek pod główną aplikację InPost Mobile</strong>
+          Jeśli zainstalujesz aplikację przewoźnika na drugim telefonie z nowym numerem, powiadomienia i kody nadania pozostaną w 100% odseparowane od Twojego głównego telefonu.
+        </li>
+        <li>
+          <strong>Inny punkt nadania jako dodatkowa warstwa ochrony</strong>
+          Im mniej wspólnych punktów styku między kontami, tym lepiej. Jeśli masz po drodze dwa różne automaty paczkowe lub punkty nadania, przypisz każdy z nich do osobnego profilu.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. WYGRZEWANIE KONTA -->
+    <section id="wygrzewanie" data-t="Wygrzewanie konta">
+      <h2>Protokół „wygrzewania” nowego konta (pierwsze 14 dni)</h2>
+      <p>
+        Świeże konto, które 10 minut po rejestracji wrzuca 8 drogich rzeczy z metkami, trafia prosto w filtr antyspamowy (shadowban na starcie — 0 wyświetleń). Przeprowadź konto przez dwutygodniową rozgrzewkę:
+      </p>
+
+      <ol class="steps">
+        <li>
+          <strong>Dni 1–3: Zachowanie zwykłego kupującego</strong>
+          Uzupełnij zdjęcie profilowe, krótki opis „o mnie”, poobserwuj kilka kategorii, polub kilkanaście ogłoszeń i — jeśli masz taką możliwość — zrób 1 mały zakup za 10–20 zł, żeby zebrać pierwszą pozytywną opinię.
+        </li>
+        <li>
+          <strong>Dni 4–7: Pierwsze 1–2 neutralne ogłoszenia</strong>
+          Wystaw 1–2 zwykłe, niedrogie rzeczy używane (bez metek sklepowych, bez topowych marek podwyższonego ryzyka). Zdjęcia zrób bezpośrednio aparatem drugiego telefonu na innym tle niż na pierwszym koncie.
+        </li>
+        <li>
+          <strong>Dni 8–14: Stopniowe dokładanie właściwej oferty</strong>
+          Zacznij dodawać docelowe rzeczy w tempie 1–3 ogłoszeń dziennie. Pilnuj zasad dywersyfikacji z <a href="https://franciszek-piotrowski.github.io/poradniki/jak-uniknac-bana-za-komercje-na-vinted.html">pierwszej części poradnika</a>.
+        </li>
+        <li>
+          <strong>Zero interakcji między własnymi kontami</strong>
+          Nigdy nie lajkuj, nie obserwuj, nie pisz wiadomości ani nie kupuj rzeczy pomiędzy swoim pierwszym a drugim kontem — to najczęstszy powód natychmiastowego powiązania grafu społecznościowego.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 7. INTERAKTYWNY AUDYTOR IZOLACJI -->
+    <section id="audytor" data-t="Audytor izolacji">
+      <h2>Audytor izolacji nowego konta (sprawdź przed startem)</h2>
+      <p>Zaznacz elementy, które masz już przygotowane dla drugiego profilu. Narzędzie oceni poziom separacji od pierwszego konta.</p>
+
+      <div class="tool">
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="isoDevice" /> Osobny telefon po resecie lub anti-detect na PC</label>
+          <label class="chip"><input type="checkbox" id="isoNetwork" /> Wyłącznie dane komórkowe (zero domowego Wi-Fi)</label>
+          <label class="chip"><input type="checkbox" id="isoSim" /> Świeży numer telefonu (SIM / eSIM / wirtualny)</label>
+          <label class="chip"><input type="checkbox" id="isoIban" /> Osobny numer IBAN (np. Revolut / Wise / inny bank)</label>
+          <label class="chip"><input type="checkbox" id="isoKyc" /> Plan na osobną osobę przy ewentualnym KYC</label>
+          <label class="chip"><input type="checkbox" id="isoPhotos" /> Nowe zdjęcia na innym tle (zero plików ze starego tel.)</label>
+          <label class="chip"><input type="checkbox" id="isoParcel" /> Osobny numer na etykiecie / inny punkt nadania</label>
+          <label class="chip"><input type="checkbox" id="isoWarmup" /> Plan wygrzania konta przez pierwsze 7–14 dni</label>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-label">Poziom izolacji</div>
+            <div class="stat-val risk-high" id="isoScore">0 / 8 (RYZYKO BANA)</div>
+            <div class="stat-sub" id="isoSummary">Brak podstawowej izolacji — konta zostaną połączone.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Brakujące warstwy</div>
+            <div class="stat-val" id="isoMissingCount">8</div>
+            <div class="stat-sub" id="isoMissingList">Zaznacz przygotowane elementy powyżej.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Najważniejszy krok teraz</div>
+            <div class="stat-val" style="font-size:15px;">Priorytet</div>
+            <div class="stat-sub" id="isoNextStep">Zacznij od osobnego urządzenia i danych komórkowych.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" data-t="FAQ">
+      <h2>Najczęstsze pytania</h2>
+
+      <details>
+        <summary>Skąd wiedzieć, że nowe konto dostało shadowban na starcie?</summary>
+        <p>
+          Jeśli po wrzuceniu 2–3 popularnych przedmiotów w dobrej cenie licznik wyświetleń stoi dokładnie na 0 przez ponad 24 godziny, a ogłoszenia nie pojawiają się w wyszukiwarce po wylogowaniu, konto wpadło w filtr startowy (najczęściej przez brudne IP lub wykryty odcisk urządzenia).
+        </p>
+      </details>
+
+      <details>
+        <summary>Czy mogę wrzucić na drugie konto rzeczy, które nie sprzedały się na pierwszym?</summary>
+        <p>
+          Tak, ale pod dwoma warunkami: najpierw usuń ogłoszenie ze starego konta, a następnie zrób zupełnie nowe zdjęcia aparatem drugiego telefonu (inne tło i kąt) oraz napisz nowy opis. Przerzucenie tych samych plików JPG powiąże oba konta po hashu zdjęcia i danych EXIF.
+        </p>
+      </details>
+
+      <details>
+        <summary>Czy mogę czasem zalogować się na drugie konto z przeglądarki na głównym PC?</summary>
+        <p>
+          Nie w zwykłej przeglądarce i nie na domowym Wi-Fi. Jedno logowanie z tego samego IP i odcisku przeglądarki zapisuje się w logach sesji i trwale łączy oba profile w bazie Vinted.
+        </p>
+      </details>
+
+      <details>
+        <summary>Czy warto używać Revolut lub Wise jako głównego konta do wypłat?</summary>
+        <p>
+          Tak — fintechy świetnie sprawdzają się do separacji numerów IBAN między kontami zanim pojawi się wymóg pełnej weryfikacji dokumentem. Pamiętaj jedynie, że w momencie wymuszenia KYC dane właściciela rachunku bankowego muszą zgadzać się z osobą weryfikującą konto Vinted.
+        </p>
+      </details>
+    </section>
+
+    <!-- SERIA: BEZPIECZEŃSTWO I SKALOWANIE -->
+    <section id="seria" data-t="Seria poradników">
+      <div class="cta">
+        <span class="kicker" style="margin-bottom:10px;">Poprzednia część · Część 1 z 2</span>
+        <h3>Chcesz utrzymać oba konta całkowicie pod radarem?</h3>
+        <p style="margin-bottom:10px;">
+          Wróć do pierwszej części poradnika: zobacz, jak dywersyfikować szafę, ukrywać metki na okładkach, skanować opisy pod kątem słów wyzwalających blokadę oraz reagować po otrzymaniu pierwszego ostrzeżenia.
+        </p>
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-uniknac-bana-za-komercje-na-vinted.html" class="btn-primary">← Przejdź do Części 1: Jak uniknąć bana za komercję na Vinted</a>
+      </div>
+
+      <h3 style="margin-top:28px;">Poradniki w serii: Bezpieczeństwo i skalowanie konta</h3>
+      <div class="series-grid">
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-uniknac-bana-za-komercje-na-vinted.html" class="series-link">
+          <small>Część 1 · Poprzedni poradnik</small>
+          <strong>Jak uniknąć bana za komercję na Vinted i pozostać pod radarem</strong>
+        </a>
+        <a href="https://franciszek-piotrowski.github.io/poradniki/jak-otworzyc-kolejne-konto-na-vinted.html" class="series-link current">
+          <small>Część 2 · Teraz czytasz</small>
+          <strong>Jak otworzyć kolejne konto na Vinted bez powiązania i chain bana</strong>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Materiał ma charakter wyłącznie edukacyjny i informacyjny. Serwis Drop Patrol nie jest w żaden sposób powiązany, sponsorowany ani autoryzowany przez Vinted UAB.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Automatyczny spis treści z section[data-t]
+    (function buildToc() {
+      const tocList = document.getElementById('tocList');
+      const sections = document.querySelectorAll('section[data-t]');
+      sections.forEach(sec => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + sec.id;
+        a.textContent = sec.getAttribute('data-t');
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+    })();
+
+    // 2. Checklista z zapisem w localStorage
+    (function initChecklist() {
+      const STORAGE_KEY = 'dp_vinted_multiaccount_check_v1';
+      const boxes = Array.from(document.querySelectorAll('#checklistItems input[type="checkbox"]'));
+      const progress = document.getElementById('checkProgress');
+      const resetBtn = document.getElementById('resetChecklist');
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function render() {
+        const state = loadState();
+        let done = 0;
+        boxes.forEach(box => {
+          const checked = Boolean(state[box.dataset.id]);
+          box.checked = checked;
+          box.closest('.check-item').classList.toggle('done', checked);
+          if (checked) done++;
+        });
+        progress.textContent = `Wykonano: ${done} / ${boxes.length}`;
+      }
+
+      boxes.forEach(box => {
+        box.addEventListener('change', () => {
+          const state = loadState();
+          state[box.dataset.id] = box.checked;
+          saveState(state);
+          render();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        saveState({});
+        render();
+      });
+
+      render();
+    })();
+
+    // 3. Interaktywny audytor izolacji
+    (function initIsolationAuditor() {
+      const checks = [
+        { id: 'isoDevice', label: 'osobne urządzenie / anti-detect', critical: true, advice: 'Przygotuj osobny telefon po resecie lub profil anti-detect na PC.' },
+        { id: 'isoNetwork', label: 'dane komórkowe bez Wi-Fi', critical: true, advice: 'Odłącz drugie urządzenie od domowego Wi-Fi i używaj tylko danych komórkowych.' },
+        { id: 'isoSim', label: 'świeży numer telefonu', critical: true, advice: 'Zdobądź nowy numer SIM, eSIM lub wirtualny z odbiorem SMS.' },
+        { id: 'isoIban', label: 'osobny rachunek IBAN', critical: true, advice: 'Załóż dedykowany rachunek IBAN (np. w Revolut lub Wise) tylko pod to konto.' },
+        { id: 'isoKyc', label: 'osoba do ewentualnego KYC', critical: false, advice: 'Ustal zaufaną osobę na wypadek przekroczenia progu KYC na obu kontach.' },
+        { id: 'isoPhotos', label: 'nowe zdjęcia i inne tło', critical: false, advice: 'Rób zdjęcia bezpośrednio drugim telefonem na innym tle niż na głównym koncie.' },
+        { id: 'isoParcel', label: 'separacja etykiet i nadania', critical: false, advice: 'Używaj nowego numeru na etykiecie i nie podpinaj paczek pod główny InPost.' },
+        { id: 'isoWarmup', label: 'plan wygrzania 7–14 dni', critical: false, advice: 'Zaplanuj pierwsze 7–14 dni bez hurtowego wrzucania drogich rzeczy.' }
+      ];
+
+      const scoreEl = document.getElementById('isoScore');
+      const summaryEl = document.getElementById('isoSummary');
+      const missingCountEl = document.getElementById('isoMissingCount');
+      const missingListEl = document.getElementById('isoMissingList');
+      const nextStepEl = document.getElementById('isoNextStep');
+
+      function update() {
+        let passed = 0;
+        let criticalMissing = false;
+        const missing = [];
+        let firstAdvice = '';
+
+        checks.forEach(item => {
+          const el = document.getElementById(item.id);
+          if (el.checked) {
+            passed++;
+          } else {
+            missing.push(item.label);
+            if (item.critical) criticalMissing = true;
+            if (!firstAdvice) firstAdvice = item.advice;
+          }
+        });
+
+        missingCountEl.textContent = String(missing.length);
+        missingListEl.textContent = missing.length ? missing.join(', ') : 'Wszystkie warstwy izolacji gotowe.';
+
+        scoreEl.className = 'stat-val';
+        if (passed === 8) {
+          scoreEl.classList.add('risk-low');
+          scoreEl.textContent = '8 / 8 (PEŁNA IZOLACJA)';
+          summaryEl.textContent = 'Środowisko gotowe do bezpiecznego założenia i wygrzania konta.';
+          nextStepEl.textContent = 'Możesz zakładać konto i rozpocząć 14-dniowy protokół rozgrzewki.';
+        } else if (!criticalMissing && passed >= 5) {
+          scoreEl.classList.add('risk-mid');
+          scoreEl.textContent = `${passed} / 8 (DOBRY POZIOM)`;
+          summaryEl.textContent = 'Fundamenty techniczne są bezpieczne, domknij pozostałe detale.';
+          nextStepEl.textContent = firstAdvice;
+        } else {
+          scoreEl.classList.add('risk-high');
+          scoreEl.textContent = `${passed} / 8 (RYZYKO POWIĄZANIA)`;
+          summaryEl.textContent = 'Brakuje kluczowych elementów — wysokie ryzyko wykrycia multikonta.';
+          nextStepEl.textContent = firstAdvice;
+        }
+      }
+
+      checks.forEach(item => {
+        document.getElementById(item.id).addEventListener('change', update);
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
